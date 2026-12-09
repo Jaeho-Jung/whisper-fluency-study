@@ -1,0 +1,31 @@
+{
+  "model": "Xenova/whisper-base/onnx/encoder_model.onnx",
+  "sha256": "f0bd7927234639c6e1f293cef18a210cee4e4aea93e200ebbe48e1d7acf6fdb1",
+  "mel_sha256": "7450ae70723a5ef9d341e3cee628c7cb0177f36ce42c44b7ed2bf3325f0f6d4c",
+  "runtime": "1.30.0",
+  "numpy": "2.4.2",
+  "vad": "2.0.14.post1",
+  "provider": "CPUExecutionProvider",
+  "threads": 4,
+  "selection": "first 100 sorted official training utterance IDs",
+  "test_labels_opened": false,
+  "warmup": [
+    {
+      "seconds": 1,
+      "valid": 50,
+      "excluded": 1450,
+      "max_diff": 0.0
+    },
+    {
+      "seconds": 10,
+      "valid": 500,
+      "excluded": 1000,
+      "max_diff": 0.0
+    }
+  ],
+  "attempted": 100,
+  "valid": 100,
+  "speakers": 5,
+  "elapsed_seconds": 43.139796084025875,
+  "projected_5000_minutes": 35.94983007002156
+}
