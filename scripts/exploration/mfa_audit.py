@@ -5,7 +5,7 @@ import json
 import re
 from collections import Counter
 from pathlib import Path
-root=Path(__file__).resolve().parents[1]/'results'
+root=Path(__file__).resolve().parents[2]/'results'
 def read(p):
     with p.open() as f:return list(csv.DictReader(f))
 measure={r['key']:r for r in read(root/'mfa/measurements.csv')}

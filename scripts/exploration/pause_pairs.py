@@ -5,8 +5,10 @@ import itertools
 import wave
 from pathlib import Path
 
-from extract_all import extract
-from benchmark import ROOT, np, webrtcvad
+from scripts.baseline.extract_all import extract
+import numpy as np
+import webrtcvad
+from scripts.encoder import ROOT
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--wide", action="store_true", help="Exploratory wider-margin edit")

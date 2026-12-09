@@ -6,7 +6,8 @@ import json
 import wave
 from pathlib import Path
 
-from benchmark import ROOT as WAV_ROOT, encode, np
+import numpy as np
+from scripts.encoder import ROOT as WAV_ROOT, encode
 
 SOURCE = Path("results/mfa_ab")
 CACHE = SOURCE / "pooling" / "std"
@@ -19,13 +20,22 @@ def extract(row):
         reference = archive["B"]
     start, end = record["start_sample"], record["end_sample"]
     assert record["key"] == uid and record["status"] == "ok"
-    assert (start, end) == tuple(int(float(row[k])) for k in ("start_sample", "end_sample"))
+    assert (start, end) == tuple(
+        int(float(row[k])) for k in ("start_sample", "end_sample")
+    )
     wav = WAV_ROOT / ("SPEAKER" + row["speaker"]) / f"{uid}.WAV"
     with wave.open(str(wav)) as audio:
-        assert (audio.getframerate(), audio.getnchannels(), audio.getsampwidth()) == (16000, 1, 2)
+        assert (audio.getframerate(), audio.getnchannels(), audio.getsampwidth()) == (
+            16000,
+            1,
+            2,
+        )
         assert 0 <= start < end <= audio.getnframes()
         audio.setpos(start)
-        samples = np.frombuffer(audio.readframes(end - start), dtype="<i2").astype(np.float32) / 32768
+        samples = (
+            np.frombuffer(audio.readframes(end - start), dtype="<i2").astype(np.float32)
+            / 32768
+        )
     mean, valid, hidden = encode(samples)
     assert valid == record["valid_frames"]
     np.testing.assert_allclose(mean, reference, atol=1e-5, rtol=1e-5, err_msg=uid)

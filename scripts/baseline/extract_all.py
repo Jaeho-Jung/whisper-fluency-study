@@ -9,7 +9,9 @@ import time
 import wave
 from pathlib import Path
 
-from benchmark import ROOT, encode, np, webrtcvad
+import numpy as np
+import webrtcvad
+from scripts.encoder import ROOT, encode
 
 OUT = Path('results/full')
 OUT.mkdir(exist_ok=True)

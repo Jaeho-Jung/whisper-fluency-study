@@ -3,9 +3,9 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from evaluate import fit_predict, compare
+from scripts.regression import fit_predict, compare
 
-root=Path(__file__).resolve().parents[1]/'results'
+root=Path(__file__).resolve().parents[2]/'results'
 full=root/'full'
 out=root/'mfa'
 features=pd.read_csv(full/'features.csv',dtype={'id':str,'speaker':str})

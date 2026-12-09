@@ -23,6 +23,17 @@ PYTHON
 
 기대 출력은 순서대로 0.862, 0.637, 0.637이다. 아래 절차는 원음으로부터 특징을 다시 추출하고 회귀 모델을 학습할 때 사용한다.
 
+## 코드 구성
+
+| 경로 | 역할 |
+|---|---|
+| [baseline](../scripts/baseline) | VAD 경계로 특징 추출, 초기 예측 결과 검산 |
+| [alignment](../scripts/alignment) | 전사와 MFA 단어 정렬, 동일 발화에서 A·B·A+B 평가 |
+| [analysis](../scripts/analysis) | 시간 지표 복원, 평균 풀링과 통계 풀링 비교 |
+| [exploration](../scripts/exploration) | 청취 사례, 쉼 배치 편집, 파일럿 및 그림 생성 |
+
+[Whisper 인코더](../scripts/encoder.py)와 [회귀 평가](../scripts/regression.py)는 여러 단계에서 공유한다.
+
 ## 입력과 환경
 
 - [SpeechOcean762](https://www.openslr.org/101/)의 음성은 `inputs/speechocean762/WAVE/SPEAKER…/*.WAV`, [공식 메타데이터](https://github.com/jimbozhang/speechocean762)의 train/test 목록과 text, spk2age는 `inputs/meta/train/`, `inputs/meta/test/`, resource/scores.json은 `inputs/meta/scores.json`에 둔다.
@@ -32,14 +43,14 @@ PYTHON
 
 ## 실행 순서
 
-프로젝트 루트에서 실행한다. 1단계 검산에서 읽는 파일럿 결과를 먼저 생성한다. 같은 추출 환경에서 `python scripts/measure.py`와 `python scripts/benchmark.py`를 차례로 실행한다. 초기 탐색 노트북 `study.ipynb`는 이 VAD 단계의 기록이다.
+프로젝트 루트에서 실행한다. 1단계 검산에서 읽는 파일럿 결과를 먼저 생성한다. 같은 추출 환경에서 `python -m scripts.exploration.measure`와 `python -m scripts.exploration.benchmark`를 차례로 실행한다. 초기 탐색 노트북 `study.ipynb`는 이 VAD 단계의 기록이다.
 
 | 순서 | 명령 | 산출물 |
 |---|---|---|
 | 1 | `./run_cpu.command` | VAD 기반 특징과 체크포인트 |
-| 2 | `python scripts/evaluate.py` | VAD 기준 유창성 점수 및 복원 결과 |
+| 2 | `python -m scripts.baseline.evaluate` | VAD 기준 유창성 점수 및 복원 결과 |
 | 3 | `./run_mfa_ab.command` | 전체 발화의 전사·정렬, MFA 구간 벡터, 공통 표본 A/B 비교 |
 | 4 | `./run_mfa_probes.command` | 시간 지표별 예측과 화자 단위 신뢰구간 |
 | 5 | `./run_mfa_pooling.command` | 유효 프레임 표준편차, 풀링별 예측과 차이 |
 
-3단계에서 참조하는 소규모 쉼 편집 목록은 results/pause_pairs 및 results/pause_pairs_wide 아래에 포함했다. 전체 재실행은 같은 경로의 결과표를 갱신한다. 출력값과 설정을 함께 확인하려면 [평가 코드](../scripts/evaluate.py), [MFA 구간의 특징 추출](../scripts/mfa_ab.py), [풀링 평가](../scripts/pooling_scores.py)를 참조한다.
+전체 재실행은 같은 경로의 결과표를 갱신한다. 출력값과 설정을 함께 확인하려면 [평가 코드](../scripts/baseline/evaluate.py), [MFA 구간의 특징 추출](../scripts/alignment/mfa_ab.py), [풀링 평가](../scripts/analysis/pooling_scores.py)를 참조한다.

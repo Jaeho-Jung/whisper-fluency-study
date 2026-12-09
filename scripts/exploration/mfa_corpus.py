@@ -7,7 +7,7 @@ from pathlib import Path
 
 from faster_whisper import WhisperModel
 
-root=Path(__file__).resolve().parents[1]
+root=Path(__file__).resolve().parents[2]
 full=root/'results/full'
 out=root/'results/mfa'
 out.mkdir(exist_ok=True)

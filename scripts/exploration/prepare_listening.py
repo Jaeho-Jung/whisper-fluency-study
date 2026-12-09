@@ -6,7 +6,7 @@ import random
 from collections import Counter
 from pathlib import Path
 
-root = Path(__file__).resolve().parents[1]
+root = Path(__file__).resolve().parents[2]
 out = root / "results/full"
 with (out / "features.csv").open() as f:
     rows = sorted((r for r in csv.DictReader(f) if r["split"] == "train"),
